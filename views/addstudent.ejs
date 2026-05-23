@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#e9ecef;
+        }
+
+        .box{
+            width:400px;
+            background:white;
+            padding:30px;
+            margin:60px auto;
+            border-radius:10px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:purple;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="box">
+
+        <h2>Add Student</h2>
+
+        <form action="/addstudent" method="POST">
+
+            <input type="text" name="name" placeholder="Enter Name" required>
+
+            <input type="number" name="rollno" placeholder="Enter Roll Number" required>
+
+            <select name="course">
+
+                <option>BCA</option>
+
+                <option>BSC CS</option>
+
+                <option>B.Tech</option>
+
+            </select>
+
+            <button>Add Student</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#e8edf2;
+        }
+
+        nav{
+            background:#222;
+            padding:15px;
+        }
+
+        nav a{
+            color:white;
+            text-decoration:none;
+            margin-right:20px;
+            font-size:17px;
+        }
+
+        nav a:hover{
+            color:orange;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+            margin-top:50px;
+        }
+
+        .box{
+            background:white;
+            padding:40px;
+            border-radius:10px;
+            text-align:center;
+            box-shadow:0px 2px 8px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        p{
+            font-size:18px;
+            color:gray;
+            line-height:30px;
+        }
+
+        .btns{
+            margin-top:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 25px;
+            background:#007bff;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            margin:10px;
+        }
+
+        .btn:hover{
+            background:#0056b3;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <% if(!locals.user){ %>
+
+            <a href="/signup">Signup</a>
+            <a href="/login">Login</a>
+
+        <% } %>
+
+        <% if(locals.user){ %>
+
+            <% if(locals.user.role === 'teacher'){ %>
+                <a href="/students">View Students</a>
+            <% } %>
+
+            <% if(locals.user.role === 'student'){ %>
+                <a href="/addstudent">Add Student</a>
+            <% } %>
+
+            <a href="/logout">Logout</a>
+
+        <% } %>
+
+    </nav>
+
+    <div class="container">
+
+        <div class="box">
+
+            <h1>College Student Portal</h1>
+
+            <p>
+                This project is created using Node JS, Express JS,
+                MongoDB and JWT Authentication.
+            </p>
+
+            <p>
+                Teacher can view students and student can add records.
+            </p>
+
+            <div class="btns">
+
+                <% if(!locals.user){ %>
+
+                    <a href="/signup" class="btn">Create Account</a>
+
+                    <a href="/login" class="btn">Login</a>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

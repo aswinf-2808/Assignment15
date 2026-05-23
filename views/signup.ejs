@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#dbe6f0;
+        }
+
+        .box{
+            width:350px;
+            background:white;
+            margin:60px auto;
+            padding:30px;
+            border-radius:10px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        input,select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:green;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:darkgreen;
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+        p{
+            text-align:center;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="box">
+
+        <h2>Create Account</h2>
+
+        <form id="signupForm">
+
+            <input type="text" id="name" placeholder="Enter Name" required>
+
+            <input type="email" id="email" placeholder="Enter Email" required>
+
+            <input type="password" id="password" placeholder="Enter Password" required>
+
+            <select id="role">
+
+                <option value="student">Student</option>
+
+                <option value="teacher">Teacher</option>
+
+            </select>
+
+            <button>Signup</button>
+
+        </form>
+
+        <p>
+            Already have account ?
+            <a href="/login">Login</a>
+        </p>
+
+    </div>
+
+<script>
+
+const form = document.getElementById('signupForm')
+
+form.addEventListener('submit', async(e)=>{
+
+    e.preventDefault()
+
+    const name = document.getElementById('name').value
+
+    const email = document.getElementById('email').value
+
+    const password = document.getElementById('password').value
+
+    const role = document.getElementById('role').value
+
+    const res = await fetch('/signup',{
+
+        method:'POST',
+
+        headers:{
+            'Content-Type':'application/json'
+        },
+
+        body:JSON.stringify({
+            name,
+            email,
+            password,
+            role
+        })
+
+    })
+
+    const data = await res.json()
+
+    alert(data.message)
+
+    if(data.message === "Signup Success"){
+
+        location.href='/'
+    }
+
+})
+
+</script>
+
+</body>
+</html>
